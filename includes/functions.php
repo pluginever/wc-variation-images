@@ -19,9 +19,20 @@ function wc_variation_images_get_variation_images( $product_id, $variation_id ) 
 	if ( empty( $variation_id ) ) {
 		$variation_id = $product_id;
 	}
-	$columns                      = apply_filters( 'woocommerce_product_thumbnails_columns', 4 );
+	$columns = apply_filters( 'woocommerce_product_thumbnails_columns', 4 );
+
+	$variation_product = wc_get_product( $variation_id );
+
+	// Fall back to the parent product when the variation ID is not a valid product.
+	if ( ! $variation_product instanceof \WC_Product && $variation_id !== $product_id ) {
+		$variation_product = wc_get_product( $product_id );
+	}
+
+	if ( ! $variation_product instanceof \WC_Product ) {
+		return '';
+	}
+
 	$has_variation_gallery_images = (bool) get_post_meta( $variation_id, 'wc_variation_images_variation_images', true );
-	$variation_product            = wc_get_product( $variation_id );
 	$variation_parent             = $variation_product->get_data();
 	$variation_image_id           = absint( $variation_parent['image_id'] );
 	if ( empty( $variation_image_id ) ) {

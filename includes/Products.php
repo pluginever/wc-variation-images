@@ -46,7 +46,7 @@ class Products extends Component {
 		}
 
 		$product = wc_get_product();
-		if ( is_product() && 'variable' === $product->get_type() ) {
+		if ( $product instanceof \WC_Product && is_product() && 'variable' === $product->get_type() ) {
 			if ( 'single-product/product-image.php' === $template_name ) {
 				if ( 'no' === get_option( 'wcvi_disable_image_slider', 'no' ) ) {
 					$template = $this->app->templates_path( 'product-image-slider.php' );
@@ -117,7 +117,7 @@ class Products extends Component {
 		}
 
 		$product = wc_get_product( $post->ID );
-		if ( is_product() && 'variable' === $product->get_type() ) {
+		if ( $product instanceof \WC_Product && is_product() && 'variable' === $product->get_type() ) {
 			$hide_zoom     = get_option( 'wcvi_disable_image_zoom', 'no' );
 			$hide_lightbox = get_option( 'wcvi_disable_image_lightbox', 'no' );
 			$hide_gallery  = get_option( 'wcvi_disable_image_slider', 'no' );
