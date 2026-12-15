@@ -134,7 +134,7 @@ Explore more WooCommerce solutions from [PluginEver](https://pluginever.com):
 
 == Changelog ==
 = 1.4.2 (15th December 2026) =
-* Compatibility: Tested with WordPress 7.2 and WooCommerce 11.3.
+* Compatibility: Tested with WordPress and WooCommerce.
 * Fix: Hardened the variation image AJAX endpoint and prevented errors for invalid product or variation IDs.
 
 = 1.4.1 (24th August 2026) =
