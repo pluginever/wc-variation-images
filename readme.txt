@@ -2,9 +2,9 @@
 Contributors: manikmist09, pluginever
 Tags: woocommerce variation image gallery, product variation image, additional variation image gallery, product variation image gallery, variation images gallery
 Requires at least: 5.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,10 @@ Explore more WooCommerce solutions from [PluginEver](https://pluginever.com):
 9. Lightbox preview with social sharing options
 
 == Changelog ==
+= 1.4.2 (15th December 2026) =
+* Compatibility: Tested with WordPress 7.2 and WooCommerce 11.3.
+* Fix: Hardened the variation image AJAX endpoint and prevented errors for invalid product or variation IDs.
+
 = 1.4.1 (24th August 2026) =
 * Fix: Fixed several minor issues related to plugin functionality, stability, and compatibility.
 * Compatibility: Tested with Latest WordPress and WooCommerce Versions.

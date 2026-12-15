@@ -31,7 +31,11 @@ class Actions extends Component {
 	 * @return void
 	 */
 	public function wc_variation_images_load_variation_images() {
-		wp_verify_nonce( 'wc_variation_images_ajax', 'nonce' );
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+
+		if ( ! wp_verify_nonce( $nonce, 'wc_variation_images_ajax' ) ) {
+			wp_send_json_error( 'invalid_nonce' );
+		}
 
 		if ( ! isset( $_POST['product_id'] ) ) {
 			wp_send_json_error( 'error' );
@@ -42,7 +46,5 @@ class Actions extends Component {
 
 		$image = wc_variation_images_get_variation_images( $product_id, $variation_id );
 		wp_send_json_success( array( 'images' => $image ) );
-
-		wp_die();
 	}
 }
